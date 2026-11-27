@@ -1,0 +1,99 @@
+{
+  "entry": "tool.py",
+  "id": "building_energy",
+  "name_zh": "建筑能耗与照明场景",
+  "tools": [
+    {
+      "description": "Get simulated building energy usage for one room or the whole home, for today, this week or this month.",
+      "description_zh": "查询模拟的单房间或全屋能耗（今天/本周/本月）。",
+      "function": "get_energy_usage",
+      "index": {
+        "keywords": [
+          "energy",
+          "power",
+          "consumption",
+          "electricity",
+          "kwh",
+          "能耗",
+          "用电",
+          "电量",
+          "功率",
+          "耗电",
+          "多少电",
+          "用电量"
+        ]
+      },
+      "name": "get_energy_usage",
+      "name_zh": "查询能耗",
+      "parameters": {
+        "properties": {
+          "period": {
+            "description": "Time range. Defaults to today.",
+            "enum": [
+              "today",
+              "week",
+              "month"
+            ],
+            "type": "string"
+          },
+          "room": {
+            "description": "Room name. Omit for the whole home.",
+            "enum": [
+              "bedroom",
+              "living room",
+              "kitchen"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "triggers": [
+        "\\b(energy|power|consumption|electricity)\\b"
+      ]
+    },
+    {
+      "description": "Apply a simulated lighting scene preset across rooms: reading, movie, sleep, study or dinner.",
+      "description_zh": "切换模拟照明场景：阅读、观影、睡眠、学习或用餐。",
+      "function": "set_lighting_scene",
+      "index": {
+        "keywords": [
+          "scene",
+          "lighting scene",
+          "preset",
+          "场景",
+          "照明场景",
+          "观影",
+          "阅读",
+          "睡眠",
+          "学习",
+          "用餐"
+        ]
+      },
+      "name": "set_lighting_scene",
+      "name_zh": "切换照明场景",
+      "parameters": {
+        "properties": {
+          "scene": {
+            "description": "Scene preset name.",
+            "enum": [
+              "reading",
+              "movie",
+              "sleep",
+              "study",
+              "dinner"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "scene"
+        ],
+        "type": "object"
+      },
+      "triggers": [
+        "\\b(scene|lighting scene)\\b"
+      ]
+    }
+  ]
+}

@@ -33,6 +33,7 @@ ai-control-box/
 │  │  ├─ runtime.py             # 扫描插件、生成 schema、执行与自动重载
 │  │  └─ plugins/               # 每个工具插件一个文件夹
 │  │     ├─ simulated_home/     # 模拟灯、风扇、室温
+│  │     ├─ building_energy/    # 模拟建筑能耗、照明场景
 │  │     ├─ environment/        # 系统时间、Open-Meteo 天气
 │  │     ├─ location_lookup/    # Open-Meteo 地点搜索
 │  │     └─ tool_catalog/       # 动态列出当前工具
@@ -94,6 +95,8 @@ esp32_ir/
 | `set_light(room, brightness)` | 模拟灯光和亮度 |
 | `set_fan(room, level)` | 模拟风扇档位 |
 | `get_temperature(room)` | 模拟房间温度 |
+| `get_energy_usage(room?, period?)` | 模拟建筑能耗（全屋或单房间，today/week/month，返回模拟用电量与功率） |
+| `set_lighting_scene(scene)` | 启用预设照明场景（reading/movie/sleep/study/dinner） |
 | `get_system_time()` | Windows 系统时间 |
 | `search_location(query)` | 搜索地点，返回可供天气工具使用的地点 ID |
 | `get_weather(location_id?, view?, fields?, hours?, forecast_days?)` | 查询默认或指定地点的当前、逐小时、逐日天气 |
